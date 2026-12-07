@@ -1,77 +1,39 @@
-# Financial Stress Prediction Using Machine Learning
+# Climate-Sensitive Mortality Classification
 
-## Project Overview
+## Project objective
+Build a supervised machine-learning classifier to predict whether a historical mortality record is climate-sensitive (`1`) or non-climate-sensitive (`0`) using demographic, geographic and climate-related variables.
 
-This project develops an end-to-end machine learning solution to predict customer financial stress, specifically the likelihood of experiencing liquidity stress within the next 30 days.
+## Dataset files
+- `train.csv` — 3,146 labelled records.
+- `test.csv` — 1,030 unlabelled records.
+- `data_dictionary.csv` — definitions of the original dataset columns.
+- `climate_features_data_dictionary.csv` — definitions of additional climate and terrain features.
 
-Using customer demographic information, mobile money transaction histories and account balance patterns, the project applies data science and machine learning techniques to identify behavioural patterns and financial indicators associated with liquidity stress.
+## Important data limitation
+The extended climate dictionary lists rainfall windows, temperature windows, NDVI, elevation and slope. These feature columns are not included in the supplied `train.csv` or `test.csv`. The notebook uses only columns actually present in the supplied modelling datasets and does not fabricate the missing fields. Supply the corresponding feature table and merge it by `ID` to evaluate those additional variables.
 
-The primary objective is to build a predictive model that can serve as an early-warning system, helping financial institutions identify potentially vulnerable customers and make more informed decisions.
+## Workflow
+1. Business problem definition and target understanding.
+2. Data quality checks and descriptive analysis.
+3. Date-based feature engineering.
+4. Exploratory data analysis and visualisations.
+5. Numeric scaling and categorical encoding in leakage-safe pipelines.
+6. Comparison of five classifiers: Logistic Regression, Decision Tree, Random Forest, Extra Trees and Gradient Boosting.
+7. Stratified cross-validation and hyperparameter tuning.
+8. Hold-out evaluation using accuracy, precision, recall, F1 and ROC-AUC.
+9. Model interpretation and test-set prediction.
 
-## Project Objectives
+## How to run
+1. Install Python 3 and Jupyter Notebook/JupyterLab.
+2. Install dependencies:
 
-- Explore and understand customer financial and transactional data.
-- Perform data cleaning, preprocessing and exploratory data analysis (EDA).
-- Identify meaningful patterns and relationships between customer behaviour and financial stress.
-- Engineer relevant features from six months of transaction and account balance records.
-- Develop and compare different machine learning classification models.
-- Evaluate model performance using appropriate classification metrics.
-- Optimise classification thresholds to improve the identification of financially stressed customers.
-- Generate predictions for the test dataset.
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn jupyter
+```
 
-## Technologies and Tools
+3. Open `climate_mortality_classification.ipynb` in Jupyter.
+4. Run all cells from top to bottom.
+5. The notebook writes `climate_mortality_predictions.csv` into the project directory.
 
-- Python
-- Jupyter Notebook
-- Pandas and NumPy
-- Matplotlib and Seaborn
-- Scikit-learn
-- Machine Learning and Predictive Analytics
-
-## Machine Learning Algorithms
-
-The project explores and compares three classification algorithms:
-
-1. Logistic Regression
-2. Random Forest Classifier
-3. Hist Gradient Boosting Classifier
-
-## Model Evaluation
-
-The models are evaluated using:
-
-- Accuracy
-- Precision
-- Recall
-- F1-Score
-- ROC-AUC
-- Precision-Recall AUC (PR-AUC)
-- Confusion Matrix
-
-Special attention is given to class imbalance and threshold optimisation to improve the model's ability to identify customers at risk of liquidity stress.
-
-## Project Workflow
-
-1. Business Understanding
-2. Data Collection and Understanding
-3. Data Cleaning and Preprocessing
-4. Exploratory Data Analysis
-5. Feature Engineering
-6. Model Development
-7. Model Evaluation and Comparison
-8. Hyperparameter and Threshold Optimisation
-9. Model Interpretation
-10. Final Predictions and Recommendations
-
-## Expected Outcome
-
-The expected outcome is a machine learning classification model that can identify customers who may experience liquidity stress within the next 30 days.
-
-The project demonstrates how customer transaction behaviour and financial data can be transformed into actionable insights to support financial risk monitoring, customer segmentation and proactive financial support.
-
-## Conclusion
-
-This project demonstrates the practical application of Python, data analysis and machine learning in solving a real-world financial prediction problem. It covers the complete machine learning lifecycle, from data exploration and preprocessing to model development, evaluation, optimisation and interpretation.
-
-**Project:** Digital SkillUp Africa 2.0 – Data Science and Machine Learning  
-**Project Category:** Supervised Machine Learning – Binary Classification
+## Responsible interpretation
+The target label is modelled as supplied. Predictions are classification aids, not proof that climate caused a death. Review error costs, subgroup performance, temporal/geographic generalisation and probability calibration before operational use.
