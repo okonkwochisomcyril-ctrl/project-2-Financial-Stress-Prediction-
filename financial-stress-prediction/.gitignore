@@ -20,3 +20,6 @@ venv/
 # Model files
 *.pkl
 *.joblib
+
+# Ignore Jupyter checkpoint folders everywhere
+**/.ipynb_checkpoints/
